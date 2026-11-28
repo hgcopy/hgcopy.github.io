@@ -16,6 +16,6 @@ if (!work) {
  const description = document.createElement('p'); description.textContent = work.description;
  copy.append(label, title, description);
  intro.append(copy);
- const frame = document.createElement('iframe'); frame.className = 'pdf-frame'; frame.title = work.title + ' PDF'; frame.src = 'vendor/pdfjs/web/viewer.html?file=' + encodeURIComponent('../../../pdfs/' + work.file) + '#zoom=page-width';
+ const frame = document.createElement('iframe'); frame.className = 'pdf-frame'; frame.title = work.title + ' PDF'; frame.src = 'vendor/pdfjs/web/viewer.html?v=2&file=' + encodeURIComponent('../../../pdfs/' + work.file) + '#zoom=page-width';
  root.append(intro, frame);
 }
