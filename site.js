@@ -17,8 +17,7 @@ function renderWorks(filter = 'all') {
   const description = document.createElement('p'); description.textContent = work.description;
   const actions = document.createElement('div'); actions.className = 'work-actions';
   const read = document.createElement('a'); read.href = title.href; read.textContent = 'Read sample ↗'; read.setAttribute('aria-label', 'Read ' + work.title);
-  const download = document.createElement('a'); download.href = 'pdfs/' + work.file; download.download = work.file; download.textContent = 'Download PDF'; download.setAttribute('aria-label', 'Download ' + work.title + ' PDF');
-  actions.append(read, download);
+  actions.append(read);
   article.append(meta, heading, description, actions); grid.append(article);
  });
  document.getElementById('result-count').textContent = visible.length + ' writing samples shown';
