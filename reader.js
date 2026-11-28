@@ -15,11 +15,7 @@ if (!work) {
  const title = document.createElement('h1'); title.textContent = work.title;
  const description = document.createElement('p'); description.textContent = work.description;
  copy.append(label, title, description);
- const actions = document.createElement('div'); actions.className = 'reader-actions';
- const open = document.createElement('a'); open.className = 'button secondary'; open.href = 'pdfs/' + work.file; open.target = '_blank'; open.rel = 'noopener'; open.textContent = 'Open PDF ↗';
- const download = document.createElement('a'); download.className = 'button'; download.href = open.href; download.download = work.file; download.textContent = 'Download PDF ↓';
- actions.append(open, download); intro.append(copy, actions);
+ intro.append(copy);
  const frame = document.createElement('iframe'); frame.className = 'pdf-frame'; frame.title = work.title + ' PDF'; frame.src = 'vendor/pdfjs/web/viewer.html?file=' + encodeURIComponent('../../../pdfs/' + work.file) + '#zoom=page-width';
- const help = document.createElement('p'); help.className = 'reader-help'; help.textContent = 'If the PDF does not appear in your browser, use Open PDF or Download PDF above.';
- root.append(intro, frame, help);
+ root.append(intro, frame);
 }
