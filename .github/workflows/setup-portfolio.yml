@@ -1,0 +1,20 @@
+name: Set up portfolio source
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Expand the verified portfolio package
+        run: |
+          test ! -f index.html || { echo "Source already exists; nothing to do."; exit 0; }
+          unzip -q harley-green-portfolio.zip
+          touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html styles.css site.js content.js reader.html reader.js favicon.svg pdf-theme.css README.md .nojekyll pdfs vendor
+          git commit -m "Expand portfolio source, writing PDFs, and bundled reader"
+          git push
