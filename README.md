@@ -1,34 +1,33 @@
 # Harley Green — Portfolio
 
-A buildless, responsive portfolio for GitHub Pages. Includes Uprooted and seven original writing PDFs, a filterable writing collection, and individual PDF reader pages.
+Website: https://hgcopy.github.io/
 
-## Publish on GitHub Pages
-1. Create your GitHub account at https://github.com/signup. Choose your own username and complete verification.
-2. Create a **public** repository named `YOURUSERNAME.github.io`, substituting your exact GitHub username.
-3. Upload the **contents** of this folder to the repository root, including the `pdfs` and `vendor` folders. Do not upload the ZIP itself or nest the website inside another folder.
-4. Open the repository's **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**, select **main** and **/(root)**, then save.
-5. Wait for deployment to finish. Your site will be at `https://YOURUSERNAME.github.io/`.
+A responsive portfolio featuring Uprooted, seven writing PDFs, category filters, and a bundled PDF reader.
 
-All files in a public repository are public. The seven PDF samples and contact address are intended to appear on this portfolio. Keep private drafts and credentials out of the repository.
+## Updating the site
 
-## Update your writing
-- Add a PDF to `pdfs/` with a short, lowercase filename.
-- Add its entry to `content.js`. Give it a unique id and use a category of `fiction`, `characters`, or `series`.
-- Update the “All work” count in `index.html` and the no-JavaScript fallback list when adding/removing samples.
-- No build step or dependencies are required. GitHub Pages republishes after changes are committed.
+Edit files in this repository and commit changes to main. GitHub Pages publishes from main / (root); no build tools or paid hosting are needed.
 
-## Update your site
-- `index.html`: home page copy and contact links.
-- `styles.css`: colors, typography, and responsive layout.
-- `content.js`: writing titles, categories, descriptions, and PDF paths.
-- `reader.html` / `reader.js`: shared PDF reader.
+- `index.html`: homepage text, game feature, and contact links.
+- `styles.css`: colors, typography, and mobile layout.
+- `content.js`: writing titles, descriptions, categories, and PDF filenames.
+- `pdfs/`: original writing samples.
+- `reader.html` and `reader.js`: PDF reading pages.
 - `site.js`: writing filters.
-- The Uprooted illustration is decorative portfolio artwork, not an in-game screenshot.
-- The bundled Mozilla PDF.js 6.5.438 reader provides page navigation, zoom, search, and text selection. Direct open and download buttons remain available. PDF.js is Apache-2.0 licensed; its license is in vendor/pdfjs/LICENSE. The viewer is customized with pdf-theme.css.
-- All links to local files are relative, so the site also works under a GitHub project repository path.
+- `pdf-theme.css`: portfolio theme for the bundled reader.
 
-## Local preview
-From this folder, run a static HTTP server, to preview the PDF reader. Opening index.html directly also shows the home page, but the reader needs HTTP. No package installation is needed.
+To add a sample, upload its PDF to pdfs/, add an entry with a unique id in content.js, and update the All work count and no-JavaScript links in index.html. Categories are fiction, characters, and series.
 
-## Content
-Writing PDFs were copied from Harley Green's Authory archive without modifying the originals. Uprooted remains hosted on itch.io. Fan work is identified in its labels; underlying third-party properties belong to their respective owners. No license to reuse Harley's writing is granted by publishing the source.
+## Publishing
+
+Settings → Pages should remain set to Deploy from a branch, main, / (root). Check Actions for deployment progress after a change.
+
+The ZIP is a backup of the initial site. The one-time setup workflow extracted it into editable files; it does not overwrite existing source files. Make future edits to the individual files, not the ZIP.
+
+## Reader and credits
+
+Mozilla PDF.js 6.5.438 is bundled under vendor/pdfjs with its Apache-2.0 license. The customized reader provides search, zoom, page navigation, and text selection. Direct PDF open/download buttons are also available.
+
+Uprooted remains hosted on itch.io. Its portfolio artwork is decorative, not an in-game screenshot. The seven PDFs are unmodified copies of Harley Green’s writing samples. Fan work is identified in its labels; underlying third-party properties belong to their owners. Publishing this repository does not grant a license to reuse Harley’s writing.
+
+For a local preview, serve the repository with a static HTTP server. The PDF reader requires HTTP rather than opening files directly.
