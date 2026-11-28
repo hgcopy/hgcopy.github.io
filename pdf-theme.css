@@ -1,0 +1,4 @@
+/* Portfolio theme for Mozilla PDF.js. Original source and license are bundled. */
+:root { color-scheme: light; --main-color: #19382c; --toolbar-bg-color: #f4f0e5; --toolbar-border-color: #bdc8b0; --body-bg-color: #dce1d3; --button-hover-color: #d5dfc7; --button-active-color: #c5d2b4; --field-bg-color: #fffdf7; }
+#toolbarContainer { background: #f4f0e5; border-bottom: 1px solid #bdc8b0; }
+#viewerContainer { background: #dce1d3; }
