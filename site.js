@@ -27,4 +27,4 @@ document.querySelectorAll('[data-filter]').forEach(button => button.addEventList
  renderWorks(button.dataset.filter);
 }));
 renderWorks();
-document.getElementById('year').textContent = new Date().getFullYear();
+
